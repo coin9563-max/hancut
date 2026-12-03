@@ -197,9 +197,10 @@ html.introing,html.introing body{background:#060707;overflow:hidden}
 .iwd{display:none}
 .hci .iwd{display:flex;position:fixed;left:0;right:0;top:50%;z-index:60;justify-content:space-between;align-items:center;padding:0 var(--gut);margin-top:-.5em;color:#ecebe7;mix-blend-mode:difference;pointer-events:none;font:400 13px/1 'Hanken Grotesk',sans-serif;letter-spacing:.24em;text-transform:uppercase}
 .iwd span{opacity:0;transition:opacity .5s}
-.iwd .lg{position:absolute;left:50%;top:calc(29vh + 30px);transform:translateX(-50%);padding-left:.22em;font:400 clamp(22px,2.2vw,30px)/1 'Italiana',serif;letter-spacing:.22em;text-transform:none}
+.iwd .lg{position:absolute;left:50%;top:calc(var(--fh,58vh)/2 + 30px);transform:translateX(-50%);padding-left:.22em;font:400 clamp(22px,2.2vw,30px)/1 'Italiana',serif;letter-spacing:.22em;text-transform:none}
 .hci.w1 .iwd span:nth-child(1),.hci.w2 .iwd span:nth-child(-n+2),.hci.w3 .iwd span{opacity:1}
 .hci.open .iwd{opacity:0;transition:opacity .4s}
+@media(max-width:720px){.hci .iwd{top:calc(50% - var(--fh,40vw)/2 - 32px);padding:0 calc((100vw - var(--fh,40vw)*1.5)/2)}.iwd .lg{top:calc(var(--fh,40vw) + 62px)}}
 
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -255,7 +256,7 @@ html.introing,html.introing body{background:#060707;overflow:hidden}
   <figure><img src="img/hero7_hd.jpg" alt="분홍 벽돌 집합주거 중정 조감도" loading="lazy"></figure>
   <figure><img src="img/hero8_hd.jpg" alt="지그재그 발코니가 반복되는 집합주거 입면" loading="lazy"></figure>
   <figure><img src="img/hero9_hd.jpg" alt="나무가 있는 중정과 2층 높이 유리 카페 투시도" loading="lazy"></figure>
-  <div class="ifr" aria-hidden="true"><img src="img/p/moa1_s.jpg" alt=""><img src="img/p/neue1_s.jpg" alt=""><img src="img/p/deau0_s.jpg" alt=""><img src="img/p/hemero0_s.jpg" alt=""><img src="img/p/mungyeong0_s.jpg" alt=""><img src="img/p/lowtide0_s.jpg" alt=""><img src="img/p/alley0_s.jpg" alt=""><img src="img/p/seongsan0_s.jpg" alt=""><img src="img/p/challenge1_s.jpg" alt=""><img src="img/hero1_hd.jpg" alt=""></div>
+  <div class="ifr" aria-hidden="true"><img src="img/intro/00.jpg" alt="" decoding="async"><img src="img/intro/01.jpg" alt="" decoding="async"><img src="img/intro/02.jpg" alt="" decoding="async"><img src="img/intro/03.jpg" alt="" decoding="async"><img src="img/intro/04.jpg" alt="" decoding="async"><img src="img/intro/05.jpg" alt="" decoding="async"><img src="img/intro/06.jpg" alt="" decoding="async"><img src="img/intro/07.jpg" alt="" decoding="async"><img src="img/intro/08.jpg" alt="" decoding="async"><img src="img/hero1_hd.jpg" alt=""></div>
   <div class="htext">
     <div>
       <p class="eyebrow">Architectural Visualization · Seoul</p>
@@ -403,16 +404,17 @@ const prog=document.getElementById('prog');
 let seen=false;try{seen=sessionStorage.getItem('hc_intro')==='1';sessionStorage.setItem('hc_intro','1')}catch(e){}
 if(seen||reduce){f.remove();return}
 const im=[...f.querySelectorAll('img')],b=document.body,h=document.documentElement;
-const fw=Math.min(innerWidth*(innerWidth<720?.44:.22),innerHeight*.36),fh=innerHeight*.58,L=(innerWidth-fw)/2,T=(innerHeight-fh)/2;
-c.style.setProperty('--ic',`inset(${T}px ${L}px ${c.offsetHeight-T-fh}px ${L}px)`);
+const fw=Math.min(innerWidth*(innerWidth<720?.8:.38),innerHeight*.9),fh=fw/1.5,L=(innerWidth-fw)/2,T=(innerHeight-fh)/2;
+document.documentElement.style.setProperty('--fh',fh+'px');c.style.setProperty('--ic',`inset(${T}px ${L}px ${c.offsetHeight-T-fh}px ${L}px)`);
 b.classList.add('hci');h.classList.add('introing');scrollTo(0,0);
 const Ts=[];let done=false;const at=(ms,fn)=>Ts.push(setTimeout(fn,ms));
 const show=i=>im.forEach((x,j)=>x.classList.toggle('on',j===i));
 const end=()=>{if(done)return;done=true;Ts.forEach(clearTimeout);show(im.length-1);b.classList.add('open');
 setTimeout(()=>{b.classList.remove('hci','open','w1','w2','w3');h.classList.remove('introing');f.classList.add('out');setTimeout(()=>f.remove(),900)},1200)};
 at(250,()=>b.classList.add('w1'));at(650,()=>b.classList.add('w2'));at(1050,()=>b.classList.add('w3'));
-const t0=400,step=230;im.forEach((_,i)=>at(t0+i*step,()=>show(i)));
-at(t0+im.length*step+500,end);addEventListener('click',end,{once:true});addEventListener('keydown',end,{once:true});})();
+const run=()=>{if(done)return;const t0=150,step=260;im.forEach((_,i)=>at(t0+i*step,()=>show(i)));at(t0+im.length*step+500,end)};
+/* wait until the flicker images are decoded so every frame is sharp; never wait more than 2.5 s */
+let go=false;const kick=()=>{if(!go){go=true;run()}};Promise.all(im.map(x=>x.decode?x.decode().catch(()=>{}):Promise.resolve())).then(kick);setTimeout(kick,2500);addEventListener('click',end,{once:true});addEventListener('keydown',end,{once:true});})();
 document.getElementById('cutNo').innerHTML=`01 <span>/ ${pad(figs.length)}</span>`;
 if(reduce){prog.classList.remove('run')}
 else setInterval(()=>{figs[n].classList.remove('on');n=(n+1)%figs.length;figs[n].classList.add('on');document.getElementById('cutNo').innerHTML=`${pad(n+1)} <span>/ ${pad(figs.length)}</span>`;document.getElementById('cutName').textContent=names[n];prog.classList.remove('run');void prog.offsetWidth;prog.classList.add('run')},7000);
