@@ -140,6 +140,21 @@ nav a.cta{color:var(--bg);background:var(--acc);padding:8px 14px;border-radius:3
 .contact ol{padding-left:1.3em;display:grid;gap:10px}
 .contact ol li::marker{font-weight:700}
 .contact h3{font-size:17px;margin-bottom:14px}
+.tips{margin-top:20px;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+/* quote form */
+.qf{display:grid;gap:14px;background:#0d1013;color:var(--ink);padding:clamp(20px,3vw,32px);border-radius:4px}
+.qf .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.qf label{display:grid;gap:6px;font-size:14px;color:#c3cad0}
+.qf small{color:var(--mute);font-size:13px}
+.qf input,.qf select,.qf textarea{font:inherit;font-size:16px;color:var(--ink);background:#14181c;border:1px solid #2f363d;border-radius:3px;padding:10px 12px;min-height:44px;width:100%}
+.qf input[type=file]{padding:9px}
+.qf input:focus,.qf select:focus,.qf textarea:focus{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+.qf .send{font:inherit;font-weight:600;font-size:16px;min-height:48px;border:0;border-radius:3px;background:var(--acc);color:#0d1013;cursor:pointer}
+.qf .send:hover{filter:brightness(1.08)}
+.fnote{font-size:13px;color:var(--mute)}
+.fmsg{font-size:14px;color:#ffb4a3;margin-top:-6px}
+.sent{background:#0d1013;color:var(--ink);padding:16px 20px;border-radius:4px;margin-bottom:14px;border-left:3px solid var(--acc)}
+@media(max-width:600px){.qf .row{grid-template-columns:minmax(0,1fr)}}
 footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px}
 /* ambassador */
 .amb{border-bottom:1px solid var(--line)}
@@ -304,6 +319,7 @@ nav a.cta{color:var(--bg);background:var(--acc);padding:8px 14px;border-radius:3
 .contact ol{padding-left:1.3em;display:grid;gap:10px}
 .contact ol li::marker{font-weight:700}
 .contact h3{font-size:17px;margin-bottom:14px}
+.tips{margin-top:20px;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
 footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:#06080acc;backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
@@ -458,16 +474,40 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
         <a href="mailto:coin9563@gmail.com?subject=%5B%ED%95%9C%EC%BB%B7%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D">coin9563@gmail.com</a>
         <button type="button" id="copy">주소 복사</button>
       </div>
-      <p style="margin-top:14px">보통 하루 안에 답장드립니다.</p>
+      <p style="margin-top:14px">오른쪽 폼으로 도면과 함께 바로 견적을 요청하거나, 메일로 직접 보내 주셔도 돼요. 보통 하루 안에 답장드립니다.</p>
+      <ul class="tips"><li>도면(CAD/PDF) 또는 3D 모델(Rhino, SketchUp)</li><li>필요한 컷 수와 종류 (외부, 조감, 내부, 야간)</li><li>원하는 분위기의 레퍼런스 이미지</li><li>용도와 마감 일정</li></ul>
     </div>
     <div>
-      <h3>문의할 때 함께 보내 주시면 빨라요</h3>
-      <ol>
-        <li>도면(CAD/PDF) 또는 3D 모델(Rhino, SketchUp)</li>
-        <li>필요한 컷 수와 종류 (외부, 조감, 내부, 야간 등)</li>
-        <li>원하는 분위기의 레퍼런스 이미지</li>
-        <li>용도와 마감 일정 (설명회, 심의, 홍보 등)</li>
-      </ol>
+      <div class="sent" id="sent" hidden>문의가 접수됐어요. 보통 하루 안에 메일로 답장드립니다.</div>
+      <form class="qf" id="qf" action="https://formsubmit.co/coin9563@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="[한컷] 새 견적 문의">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://coin9563-max.github.io/hancut/#sent">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <div class="row">
+          <label>이름 · 사무소명<input id="q_name" name="이름·사무소" required autocomplete="organization"></label>
+          <label>이메일<input id="q_mail" type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <div class="row">
+          <label>연락처<input id="q_tel" type="tel" name="연락처" autocomplete="tel" placeholder="010-0000-0000"></label>
+          <label>희망 마감일<input id="q_due" type="date" name="마감일"></label>
+        </div>
+        <label>필요한 작업<select id="q_pkg" name="작업" required>
+          <option value="">선택해 주세요</option>
+          <option>BASIC · 투시도 5컷 (30만 원)</option>
+          <option>STANDARD · 투시도 5컷 + 조감도 + 영상 30초 (60만 원)</option>
+          <option>PREMIUM · 투시도 8컷 + 조감도·야간 + 영상 1분 (90만 원)</option>
+          <option>단품 · 투시도 / 조감도 / 영상 / 후보정 / 모델링</option>
+          <option>잘 모르겠어요 · 상담 후 결정</option>
+        </select></label>
+        <label>프로젝트 용도 · 위치<input id="q_proj" name="프로젝트" placeholder="예: 근린생활시설, 서울 마포구"></label>
+        <label>도면 · 레퍼런스 파일 <small>PDF, DWG, JPG, ZIP 등 · 합계 10MB까지</small><input id="q_file" type="file" name="attachment" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.zip,.3dm,.skp"></label>
+        <p class="fmsg" id="fmsg" hidden></p>
+        <label>용량 큰 3D 모델 링크 <small>구글 드라이브, 네이버 MYBOX, WeTransfer 등</small><input id="q_link" type="url" name="모델 링크" placeholder="https://"></label>
+        <label>요청 사항<textarea id="q_msg" name="요청사항" rows="4" placeholder="원하는 컷 수와 시점, 분위기, 용도(설명회·심의·홍보) 등을 적어 주세요."></textarea></label>
+        <button type="submit" class="send">견적 요청 보내기</button>
+        <p class="fnote">보내면 coin9563@gmail.com 으로 바로 전달돼요.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -549,6 +589,12 @@ rg.addEventListener('input',()=>setX(rg.value));
 let drag=false;
 const mv=e=>{if(!drag)return;const r=box.getBoundingClientRect();setX(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)).toFixed(1))};
 box.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointermove',mv);addEventListener('pointerup',()=>drag=false);
+/* quote form */
+const qf=document.getElementById('qf'),qfile=document.getElementById('q_file'),fmsg=document.getElementById('fmsg');
+const chk=()=>{const t=[...qfile.files].reduce((a,f)=>a+f.size,0);const over=t>10*1024*1024;fmsg.hidden=!over;fmsg.textContent=over?`첨부 파일이 합계 ${(t/1048576).toFixed(1)}MB예요. 10MB를 넘는 파일은 아래 링크 칸에 드라이브 링크로 넣어 주세요.`:'';return !over};
+qfile.addEventListener('change',chk);
+qf.addEventListener('submit',e=>{if(!chk()){e.preventDefault();qfile.focus()}});
+if(location.hash==='#sent'){document.getElementById('sent').hidden=false;document.getElementById('contact').scrollIntoView()}
 /* header */
 const hd=document.getElementById('hd');const sc=()=>hd.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',sc,{passive:true});sc();
 /* copy */
