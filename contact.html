@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer-when-downgrade">
 <title>견적 문의 · STUDIO HANCUT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,10 +81,10 @@ input:focus,textarea:focus{outline:0;border-bottom-color:var(--acc)}
 
   <div class="sent" id="sent" hidden><b>문의가 접수됐어요.</b>적어 주신 이메일로 보통 하루 안에 답장드립니다.</div>
 
-  <form id="qf" action="https://formsubmit.co/de232e54bf419440c309c0b0c6712d13" method="POST" enctype="multipart/form-data" novalidate>
+  <form id="qf" referrerpolicy="no-referrer-when-downgrade" action="https://formsubmit.co/de232e54bf419440c309c0b0c6712d13" method="POST" enctype="multipart/form-data" novalidate>
     <input type="hidden" name="_subject" value="[한컷] 새 견적 문의">
     <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://coin9563-max.github.io/hancut/contact.html#sent">
+    <input type="hidden" name="_next" value="https://coin9563-max.github.io/hancut/contact.html?sent=1">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
     <fieldset>
@@ -158,7 +159,7 @@ f.addEventListener('submit',e=>{
   if(!m.value.trim()||!m.checkValidity()){e.preventDefault();err.textContent='답장받을 이메일을 정확히 적어 주세요.';m.focus();return}
   if(!chk()){e.preventDefault();file.focus()}
 });
-if(location.hash==='#sent'){document.getElementById('sent').hidden=false;f.hidden=true}
+if(location.hash==='#sent'||new URLSearchParams(location.search).has('sent')){document.getElementById('sent').hidden=false;f.hidden=true}
 }
 </script>
 </body>
