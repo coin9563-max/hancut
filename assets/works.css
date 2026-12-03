@@ -44,4 +44,3 @@ header.topbar .logo{justify-self:start}
 @media(max-width:900px){.wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.tnav a:not(.m){display:none}.tnav{gap:18px}header.topbar{grid-template-columns:1fr auto}.tside{display:none}.vbot{flex-direction:column;gap:4px}.thumbs button{width:72px}}
 @media(max-width:560px){.wk-grid{grid-template-columns:minmax(0,1fr)}}
-.logo .mk{width:20px;height:20px;vertical-align:-4px;margin-right:9px}
