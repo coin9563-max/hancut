@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STUDIO HANCUT</title>
+<meta name="description" content="스튜디오 한컷 — 건축 렌더링 · 모델링 · 후보정. 설계안을 설득력 있는 한 컷으로.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a quiet, premium archviz studio site; few words, images carry it
+   IDEA a film still / contact sheet: every image is a numbered "cut" in a frame
+   PICTURE full-bleed hero cross-fading two cuts (fog harbour, alley street) with crop marks
+   COLOUR one night world: slate-black ground, fog white ink, cool fog-blue accent
+   TYPE Hanken Grotesk for the wordmark and figures + Noto Sans KR for text
+   LAYOUT hero fills the first screen, title in its lower-left corner; bands below at 1240px */
+:root{color-scheme:dark;--bg:#0d1013;--bg2:#14181c;--ink:#e8ebed;--mute:#97a0a7;--line:#262c32;--acc:#9cc3cf;--max:1240px}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.en{font-family:'Hanken Grotesk',system-ui,sans-serif}
+.wrap{max-width:var(--max);margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+header{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#0d1013cc,#0d101300)}
+header.solid{background:#0d1013ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-family:'Hanken Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:.02em}
+.logo span{font-weight:400;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
+nav a{color:var(--mute);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+nav a.cta{color:var(--bg);background:var(--acc);padding:8px 14px;border-radius:3px;font-weight:500}
+/* hero */
+.hero{position:relative;height:min(100svh,980px);min-height:560px;overflow:hidden;background:#000}
+.hero figure{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.hero figure.on{opacity:1}
+.hero figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hero figure.on img{animation:drift 14s linear forwards}
+@keyframes drift{to{transform:scale(1.09)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d101300 35%,#0d1013f2 100%),linear-gradient(90deg,#0d1013a6 0%,#0d101300 55%);pointer-events:none}
+.marks{position:absolute;inset:clamp(70px,9vh,96px) max(5vw,16px) clamp(24px,4vh,40px);pointer-events:none;z-index:2}
+.marks i{position:absolute;width:22px;height:22px;border:0 solid #e8ebed99}
+.marks i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
+.marks i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.marks i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.marks i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.htext{position:absolute;z-index:3;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(48px,8vh,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.htext h1{font-size:clamp(34px,5.2vw,64px);line-height:1.08;letter-spacing:-.03em;font-weight:700;text-wrap:balance;max-width:14em}
+.htext p{color:#c9d0d5;margin-top:14px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:3px;font-weight:500;font-size:15px;border:1px solid #e8ebed66}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.cut{font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#c9d0d5;text-align:right;white-space:nowrap}
+.cut b{display:block;font-size:clamp(28px,3vw,40px);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+/* facts */
+.facts{border-bottom:1px solid var(--line);padding-block:28px}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px}
+.facts b{display:block;font-weight:500}
+.facts span{color:var(--mute);font-size:14px}
+/* section heads */
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+.sh h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.sh p{color:var(--mute);max-width:36em}
+/* works */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:inherit;font-size:14px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.filters button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.w{grid-column:span 2;cursor:pointer;display:flex;flex-direction:column;align-self:start;background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0}
+.w.L{grid-column:span 4}
+.w.M{grid-column:span 3}
+.w .im{aspect-ratio:3/2;overflow:hidden;background:var(--bg2)}
+.w img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.w:hover img{transform:scale(1.03)}
+.w .cap{display:flex;gap:12px;justify-content:space-between;margin-top:10px;font-size:14px}
+.w .cap span{color:var(--mute);white-space:nowrap}
+.w[hidden]{display:none}
+.grid.filtered .w{grid-column:span 2}
+.grid.filtered.even .w{grid-column:span 3}
+/* moa */
+.moa{background:var(--bg2)}
+.moa .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2vw,28px);align-items:start}
+.moa .two img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.moa ul{list-style:none;margin-top:20px;display:grid;gap:14px}
+.moa li{padding-top:14px;border-top:1px solid var(--line)}
+.moa li b{display:block;font-weight:500}
+.moa li span{color:var(--mute);font-size:15px}
+.cmp{margin-top:clamp(28px,4vw,48px)}
+.cmp .box{position:relative;aspect-ratio:3/2;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.cmp .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:18px}
+.cmp .tag{position:absolute;bottom:14px;padding:4px 10px;font-size:13px;background:#0d1013cc;border-radius:2px}
+.cmp .tag.a{left:14px}.cmp .tag.b{right:14px}
+.cmp input{width:100%;margin-top:14px;accent-color:var(--acc);height:28px}
+.cmp p{color:var(--mute);font-size:14px;margin-top:6px}
+/* services */
+.svc{width:100%;border-collapse:collapse}
+.svc th,.svc td{text-align:left;padding:18px 12px 18px 0;border-top:1px solid var(--line);vertical-align:top}
+.svc thead th{font-size:13px;color:var(--mute);font-weight:400;border-top:0;padding-bottom:10px}
+.svc td:first-child{font-weight:500;width:28%}
+.svc td:nth-child(2){color:var(--mute)}
+.svc td:last-child{text-align:right;white-space:nowrap;font-family:'Hanken Grotesk','Noto Sans KR',sans-serif;font-size:18px;font-weight:500;padding-right:0}
+.svc td:last-child small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:clamp(40px,5vw,64px)}
+.pk article{position:relative;border:1px solid var(--line);padding:24px;background:var(--bg2)}
+.pk article.on{border-color:var(--acc)}
+.pk h3{font-size:17px;font-weight:500}
+.pr{font-family:'Hanken Grotesk','Noto Sans KR',sans-serif;font-size:clamp(26px,2.6vw,34px);font-weight:600;margin:8px 0 16px;white-space:nowrap}
+.pr s{font-size:15px;font-weight:400;color:var(--mute);margin-left:6px}
+.pk ul{list-style:none;display:grid;gap:8px;font-size:15px;color:#c3cad0}
+.pk li::before{content:"— ";color:var(--acc)}
+.tag2{position:absolute;top:-12px;right:16px;background:var(--acc);color:var(--bg);font-size:13px;font-weight:600;padding:3px 10px;border-radius:2px}
+.sub{font-size:17px;font-weight:500;margin-bottom:8px}
+@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
+/* process */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid var(--line);counter-reset:s}
+.steps li{padding:18px 16px 0 0;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);font-family:'Hanken Grotesk',sans-serif;font-size:32px;font-weight:500;color:var(--acc);display:block;line-height:1;margin-bottom:12px}
+.steps b{display:block;font-weight:500;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:14px}
+/* about */
+.about .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;font-size:15px}
+.about dt{color:var(--mute);white-space:nowrap}
+.about .lead{font-size:clamp(19px,1.8vw,23px);line-height:1.55;letter-spacing:-.01em}
+.about .lead+p{color:var(--mute);margin-top:16px}
+/* contact */
+.contact{background:var(--acc);color:#0d1013}
+.contact .two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.contact h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.mail a{font-family:'Hanken Grotesk',sans-serif;font-size:clamp(20px,2.4vw,28px);font-weight:600;border-bottom:2px solid #0d1013;overflow-wrap:anywhere}
+.mail button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid #0d1013;background:none;border-radius:3px;cursor:pointer;color:#0d1013}
+.contact ol{padding-left:1.3em;display:grid;gap:10px}
+.contact ol li::marker{font-weight:700}
+.contact h3{font-size:17px;margin-bottom:14px}
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px}
+/* ambassador */
+.amb{border-bottom:1px solid var(--line)}
+.amb .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
+.amb figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.badge{display:inline-block;font-size:14px;font-weight:600;color:var(--bg);background:var(--acc);padding:6px 12px;border-radius:2px}
+.amb h2{font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.025em;margin:18px 0 14px;text-wrap:balance}
+.amb .two p{color:#c3cad0}
+.amb .two p.badge{color:var(--bg)}
+.amb .two ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.amb .two li b{display:block;font-family:'Hanken Grotesk','Noto Sans KR',sans-serif;font-size:clamp(22px,2.2vw,28px);font-weight:600;color:var(--acc)}
+.amb .two li span{font-size:14px;color:var(--mute)}
+.more{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--ink);font-weight:500}
+.tools{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px;margin-top:clamp(36px,5vw,64px);padding-top:24px;border-top:1px solid var(--line)}
+.tools b{display:block;font-weight:500}
+.tools span{color:var(--mute);font-size:14px}
+.w .im{position:relative}
+.cnt{position:absolute;right:10px;bottom:10px;font-size:13px;background:#0d1013cc;padding:3px 9px;border-radius:2px}
+.w .cap{flex-direction:column;gap:2px}
+.w .cap b{font-size:16px}
+.w .cap span{white-space:normal}
+/* hover captions */
+.grid .w .im{position:relative}
+.grid .w .cap{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;padding:16px;background:linear-gradient(180deg,#0d101300 50%,#0d1013d9 100%)}
+.grid .w .cap b{font-size:16px}
+.grid .w .cap span{color:#c9d0d5;font-size:13px}
+@media(hover:hover){
+.grid .w .cap{opacity:0;transition:opacity .3s;padding:20px}
+.grid .w:hover .cap,.grid .w:focus-visible .cap{opacity:1}
+.grid .w .cap b{font-size:18px}
+}
+/* viewer */
+.vw{position:fixed;inset:0;z-index:50;background:#07090b;display:none;grid-template-rows:auto minmax(0,1fr) auto auto;gap:12px;padding:14px max(3vw,12px)}
+.vw.on{display:grid}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.vtop b{display:block;font-size:18px}
+.vtop span{color:var(--mute);font-size:14px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #e8ebed55;background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.stage{position:relative;min-height:0;overflow:hidden}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.stage [hidden]{display:none}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#0d1013b3;display:grid;place-items:center;font-size:18px;padding-left:3px}
+.play.sm{width:30px;height:30px;font-size:11px}
+.thumbs button{position:relative}
+.nv{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:#0d1013b3;color:var(--ink);font-size:28px;cursor:pointer}
+#vwP{left:4px}#vwN{right:4px}
+.vbot{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.vbot p{color:#c3cad0;font-size:15px;max-width:60em}
+.vbot span{white-space:nowrap;color:var(--mute);font-size:14px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.thumbs button{flex:none;width:96px;aspect-ratio:3/2;padding:0;border:2px solid transparent;background:none;cursor:pointer;scroll-snap-align:center;opacity:.55}
+.thumbs button.on{border-color:var(--acc);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){.amb .two{grid-template-columns:minmax(0,1fr)}.vbot{flex-direction:column;gap:4px}.thumbs button{width:72px}}
+:focus-visible{color:var(--ink)}
+nav a.cta{color:var(--bg);background:var(--acc);padding:8px 14px;border-radius:3px;font-weight:500}
+/* hero */
+.hero{position:relative;height:min(100svh,980px);min-height:560px;overflow:hidden;background:#000}
+.hero figure{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.hero figure.on{opacity:1}
+.hero figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
+.hero figure.on img{animation:drift 14s linear forwards}
+@keyframes drift{to{transform:scale(1.09)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d101300 35%,#0d1013f2 100%),linear-gradient(90deg,#0d1013a6 0%,#0d101300 55%);pointer-events:none}
+.marks{position:absolute;inset:clamp(70px,9vh,96px) max(5vw,16px) clamp(24px,4vh,40px);pointer-events:none;z-index:2}
+.marks i{position:absolute;width:22px;height:22px;border:0 solid #e8ebed99}
+.marks i:nth-child(1){top:0;left:0;border-top-width:1px;border-left-width:1px}
+.marks i:nth-child(2){top:0;right:0;border-top-width:1px;border-right-width:1px}
+.marks i:nth-child(3){bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
+.marks i:nth-child(4){bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
+.htext{position:absolute;z-index:3;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(48px,8vh,88px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.htext h1{font-size:clamp(34px,5.2vw,64px);line-height:1.08;letter-spacing:-.03em;font-weight:700;text-wrap:balance;max-width:14em}
+.htext p{color:#c9d0d5;margin-top:14px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:3px;font-weight:500;font-size:15px;border:1px solid #e8ebed66}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.cut{font-family:'Hanken Grotesk',sans-serif;font-size:14px;color:#c9d0d5;text-align:right;white-space:nowrap}
+.cut b{display:block;font-size:clamp(28px,3vw,40px);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+/* facts */
+.facts{border-bottom:1px solid var(--line);padding-block:28px}
+.facts ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px}
+.facts b{display:block;font-weight:500}
+.facts span{color:var(--mute);font-size:14px}
+/* section heads */
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+.sh h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+.sh p{color:var(--mute);max-width:36em}
+/* works */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:inherit;font-size:14px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.filters button[aria-pressed=true]{color:var(--bg);background:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.w{grid-column:span 2;cursor:pointer;display:flex;flex-direction:column;align-self:start;background:none;border:0;color:inherit;text-align:left;font:inherit;padding:0}
+.w.L{grid-column:span 4}
+.w.M{grid-column:span 3}
+.w .im{aspect-ratio:3/2;overflow:hidden;background:var(--bg2)}
+.w img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.w:hover img{transform:scale(1.03)}
+.w .cap{display:flex;gap:12px;justify-content:space-between;margin-top:10px;font-size:14px}
+.w .cap span{color:var(--mute);white-space:nowrap}
+.w[hidden]{display:none}
+.grid.filtered .w{grid-column:span 2}
+.grid.filtered.even .w{grid-column:span 3}
+/* moa */
+.moa{background:var(--bg2)}
+.moa .two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,2vw,28px);align-items:start}
+.moa .two img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.moa ul{list-style:none;margin-top:20px;display:grid;gap:14px}
+.moa li{padding-top:14px;border-top:1px solid var(--line)}
+.moa li b{display:block;font-weight:500}
+.moa li span{color:var(--mute);font-size:15px}
+.cmp{margin-top:clamp(28px,4vw,48px)}
+.cmp .box{position:relative;aspect-ratio:3/2;overflow:hidden;user-select:none;touch-action:pan-y}
+.cmp .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+.cmp .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:18px}
+.cmp .tag{position:absolute;bottom:14px;padding:4px 10px;font-size:13px;background:#0d1013cc;border-radius:2px}
+.cmp .tag.a{left:14px}.cmp .tag.b{right:14px}
+.cmp input{width:100%;margin-top:14px;accent-color:var(--acc);height:28px}
+.cmp p{color:var(--mute);font-size:14px;margin-top:6px}
+/* services */
+.svc{width:100%;border-collapse:collapse}
+.svc th,.svc td{text-align:left;padding:18px 12px 18px 0;border-top:1px solid var(--line);vertical-align:top}
+.svc thead th{font-size:13px;color:var(--mute);font-weight:400;border-top:0;padding-bottom:10px}
+.svc td:first-child{font-weight:500;width:28%}
+.svc td:nth-child(2){color:var(--mute)}
+.svc td:last-child{text-align:right;white-space:nowrap;font-family:'Hanken Grotesk','Noto Sans KR',sans-serif;font-size:18px;font-weight:500;padding-right:0}
+.svc td:last-child small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:clamp(40px,5vw,64px)}
+.pk article{position:relative;border:1px solid var(--line);padding:24px;background:var(--bg2)}
+.pk article.on{border-color:var(--acc)}
+.pk h3{font-size:17px;font-weight:500}
+.pr{font-family:'Hanken Grotesk','Noto Sans KR',sans-serif;font-size:clamp(26px,2.6vw,34px);font-weight:600;margin:8px 0 16px;white-space:nowrap}
+.pr s{font-size:15px;font-weight:400;color:var(--mute);margin-left:6px}
+.pk ul{list-style:none;display:grid;gap:8px;font-size:15px;color:#c3cad0}
+.pk li::before{content:"— ";color:var(--acc)}
+.tag2{position:absolute;top:-12px;right:16px;background:var(--acc);color:var(--bg);font-size:13px;font-weight:600;padding:3px 10px;border-radius:2px}
+.sub{font-size:17px;font-weight:500;margin-bottom:8px}
+@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
+/* process */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid var(--line);counter-reset:s}
+.steps li{padding:18px 16px 0 0;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);font-family:'Hanken Grotesk',sans-serif;font-size:32px;font-weight:500;color:var(--acc);display:block;line-height:1;margin-bottom:12px}
+.steps b{display:block;font-weight:500;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:14px}
+/* about */
+.about .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.about dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;font-size:15px}
+.about dt{color:var(--mute);white-space:nowrap}
+.about .lead{font-size:clamp(19px,1.8vw,23px);line-height:1.55;letter-spacing:-.01em}
+.about .lead+p{color:var(--mute);margin-top:16px}
+/* contact */
+.contact{background:var(--acc);color:#0d1013}
+.contact .two{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.contact h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06;letter-spacing:-.03em}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:24px}
+.mail a{font-family:'Hanken Grotesk',sans-serif;font-size:clamp(20px,2.4vw,28px);font-weight:600;border-bottom:2px solid #0d1013;overflow-wrap:anywhere}
+.mail button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border:1px solid #0d1013;background:none;border-radius:3px;cursor:pointer;color:#0d1013}
+.contact ol{padding-left:1.3em;display:grid;gap:10px}
+.contact ol li::marker{font-weight:700}
+.contact h3{font-size:17px;margin-bottom:14px}
+footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:#06080acc;backdrop-filter:blur(6px);display:none;place-items:center;padding:16px}
+.lb.on{display:grid}
+.lb img{max-height:86vh;width:auto;max-width:100%;object-fit:contain}
+.lb p{color:var(--ink);font-size:14px;margin-top:10px;text-align:center}
+.lb button{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #e8ebed66;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.w,.w.M{grid-column:span 3}.w.L{grid-column:1/-1}.grid.filtered .w{grid-column:span 3}}
+@media(max-width:720px){.sh,.moa .two,.about .two,.contact .two{grid-template-columns:minmax(0,1fr)}nav a:not(.cta){display:none}}
+@media(max-width:600px){.htext{grid-template-columns:minmax(0,1fr)}.cut{text-align:left}.cut b{display:inline;margin-right:8px}.w,.w.M,.w.L,.grid.filtered .w{grid-column:1/-1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.svc thead{display:none}.svc tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line);padding:14px 0}.svc td{border:0;padding:2px 0;width:auto!important}.svc td:nth-child(2){grid-column:1/-1;grid-row:2;font-size:14px}.svc td:last-child{grid-row:1;grid-column:2}}
+@media(prefers-reduced-motion:reduce){.hero figure.on img{animation:none}.hero figure{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <a class="logo en" href="#top">HANCUT <span>스튜디오 한컷</span></a>
+  <nav>
+    <a href="#works">프로젝트</a><a href="#d5">D5 앰배서더</a><a href="#services">서비스·가격</a><a href="#process">진행 방식</a><a href="#about">소개</a><a class="cta" href="#contact">견적 문의</a>
+  </nav>
+</header>
+
+<section class="hero" id="top" aria-label="대표 작업">
+  <figure class="on"><img src="img/hero1_hd.jpg" alt="안개 낀 항구 너머의 산업 경관 렌더링" fetchpriority="high"></figure>
+  <figure><img src="img/hero2_hd.jpg" alt="오래된 인쇄 골목 사이로 보이는 업무시설 눈높이 투시도" loading="lazy"></figure>
+  <figure><img src="img/hero3_hd.jpg" alt="서울 모아타운 공동주택 계획안 야간 조감도" loading="lazy"></figure>
+  <figure><img src="img/hero5_hd.jpg" alt="목구조 캐노피가 덮인 주민센터 정면 투시도" loading="lazy"></figure>
+  <figure><img src="img/hero6_hd.jpg" alt="한남동 리테일 매장 가로 입면 투시도" loading="lazy"></figure>
+  <figure><img src="img/hero7_hd.jpg" alt="분홍 벽돌 집합주거 중정 조감도" loading="lazy"></figure>
+  <figure><img src="img/hero8_hd.jpg" alt="지그재그 발코니가 반복되는 집합주거 입면" loading="lazy"></figure>
+  <figure><img src="img/hero9_hd.jpg" alt="나무가 있는 중정과 2층 높이 유리 카페 투시도" loading="lazy"></figure>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="htext">
+    <div>
+      <h1>설계안을 설득력 있는 한 컷으로.</h1>
+      <p>스튜디오 한컷은 건축 렌더링, 모델링, 후보정을 하는 시각화 스튜디오입니다. 도면이나 모델을 보내 주시면 빛과 시간대, 사람과 맥락까지 담은 장면으로 만들어 드립니다.</p>
+      <div class="btns"><a class="btn p" href="#contact">견적 문의</a><a class="btn" href="#works">프로젝트 보기</a></div>
+    </div>
+    <div class="cut en" aria-live="polite"><b id="cutNo">CUT 1/8</b><span id="cutName">Fog harbour</span></div>
+  </div>
+</section>
+
+<section class="band amb" id="d5">
+  <div class="wrap two">
+    <figure><img src="img/d5_talk.jpg" alt="홍익대학교 강의실에서 D5 Render 세미나를 진행하는 모습" loading="lazy"></figure>
+    <div>
+      <p class="badge en">D5 Render Student Ambassador · 2025</p>
+      <h2>D5 Render를 가르치는 사람이 직접 렌더합니다.</h2>
+      <p>D5 Render 공식 학생 앰배서더로 홍익대학교에서 세미나를 세 차례 열고 보강 강의까지 진행했습니다. 회차마다 학생들과 한 장면을 처음부터 완성하며 재질, 빛, 식재, 분위기를 다뤘습니다.</p>
+      <ul>
+        <li><b>한국 유일</b><span>D5 공식 홈페이지 캠퍼스 앰배서더 패밀리에 소개</span></li>
+        <li><b>세미나 3회</b><span>+ Advanced Brush 보강 강의 · 중국 D5 본사 팀 참관</span></li>
+      </ul>
+      <a class="more" href="https://www.d5render.com/ko/d5-campus-ambassador" target="_blank" rel="noopener">D5 앰배서더 페이지 보기 ↗</a>
+    </div>
+  </div>
+  <ul class="wrap tools">
+    <li><b>우동우 건축사사무소 프리랜서</b><span>2024년부터 · 근생·다가구 계획안 렌더·영상</span></li>
+    <li><b>삶것 건축사사무소 · SLA</b><span>인턴 · 모델링, 렌더링, 프로젝트 영상</span></li>
+    <li><b>Rhino · D5 · Enscape · Photoshop</b><span>SketchUp · Grasshopper 모델도 대응</span></li>
+  </ul>
+</section>
+
+<section class="band" id="works">
+  <div class="wrap">
+    <div class="sh"><h2>프로젝트</h2><p>프로젝트를 누르면 그 프로젝트의 렌더를 모두 넘겨 볼 수 있습니다.</p></div>
+    <div class="filters" role="group" aria-label="프로젝트 분류">
+      <button type="button" data-f="all" aria-pressed="true">전체</button>
+      <button type="button" data-f="housing" aria-pressed="false">주거·공동주택</button>
+      <button type="button" data-f="public" aria-pressed="false">근생·업무·공공</button>
+      <button type="button" data-f="video" aria-pressed="false">영상</button>
+      <button type="button" data-f="mood" aria-pressed="false">분위기·스터디</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="moab" id="moa">
+      <div class="sh" style="margin:clamp(48px,6vw,80px) 0 24px"><h2 style="font-size:clamp(22px,2.4vw,30px)">모아타운 · 재료 대안 비교</h2><p>주민설명회와 심의용 조감도, 단지 내 투시도를 만듭니다. 같은 뷰에서 외장재만 바꾼 비교안도 함께 드릴 수 있어요.</p></div>
+    <div class="cmp" style="margin-top:0">
+      <div class="box" id="cmpBox">
+        <img src="img/moa_b.jpg" alt="외장 유리 대안 B, 짙은 프레임" loading="lazy">
+        <img class="top" src="img/moa_a.jpg" alt="외장 유리 대안 A, 청록 유리" loading="lazy">
+        <div class="bar"></div>
+        <span class="tag a">대안 A · 청록 유리</span><span class="tag b">대안 B · 짙은 프레임</span>
+      </div>
+      <label for="cmpRange" class="sr" style="position:absolute;left:-9999px">대안 비교 슬라이더</label>
+      <input id="cmpRange" type="range" min="0" max="100" value="50">
+      <p>슬라이더를 움직여 같은 뷰의 두 재료 대안을 비교해 보세요.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sh"><h2>서비스와 가격</h2><p>3D 모델을 받아서 작업하는 기준입니다. 도면만 있으면 모델링 비용이 따로 붙고, 규모와 일정을 보고 확정 견적을 드립니다.</p></div>
+    <div class="pk">
+      <article><h3 class="en">BASIC</h3><p class="pr">30만 원</p><ul><li>내·외부 투시도 5컷</li><li>컷 추가 1컷당 5만 원</li><li>수정 2회 · 4K 납품</li></ul></article>
+      <article class="on"><span class="tag2">추천</span><h3 class="en">STANDARD</h3><p class="pr">60만 원 <s>70만 원</s></p><ul><li>내·외부 투시도 5컷</li><li>조감도 1컷 (주변 매스 포함)</li><li>영상 30초</li><li>수정 2회 · 4K 납품</li></ul></article>
+      <article><h3 class="en">PREMIUM</h3><p class="pr">90만 원 <s>105만 원</s></p><ul><li>내·외부 투시도 8컷</li><li>조감도 1컷 + 같은 뷰 야간 버전</li><li>영상 1분</li><li>수정 3회 · 4K 납품</li></ul></article>
+    </div>
+    <h3 class="sub">단품</h3>
+    <table class="svc">
+      <thead><tr><th>서비스</th><th>내용</th><th>가격</th></tr></thead>
+      <tbody>
+        <tr><td>내·외부 투시도</td><td>외관 눈높이 컷, 실내 컷. 주변 맥락, 조경, 인물, 가구 배치 포함.</td><td>30만 원<small>5컷 · 추가 1컷 5만 원</small></td></tr>
+        <tr><td>조감도</td><td>대지와 주변 맥락 전체를 담는 컷. 주변 매스 모델링, 조경, 차량·인물 배치 포함. 같은 뷰 야간 버전은 10만 원 추가.</td><td>30만 원<small>1컷</small></td></tr>
+        <tr><td>영상</td><td>D5 카메라 워크 영상. 투시도와 같은 모델로 바로 만듭니다. 영상만 따로 맡기시면 40만 원부터.</td><td>10만 원<small>30초 · 투시도 작업 시</small></td></tr>
+        <tr><td>후보정·인물 합성</td><td>직접 뽑은 렌더의 톤 보정, 인물·식재 합성, 하늘 교체.</td><td>5만 원~<small>1컷</small></td></tr>
+        <tr><td>모델링</td><td>도면 기반 3D 모델, 콘타·주변 건물 매스, CAD·SketchUp → Rhino 정리.</td><td>15만 원~<small>건</small></td></tr>
+      </tbody>
+    </table>
+    <p class="note">결과물 상업적 이용 가능 · 부가세 별도</p>
+  </div>
+</section>
+
+<section class="band" id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh"><h2>진행 방식</h2><p>뷰를 먼저 확정하고 렌더에 들어가서, 다시 그리는 일이 없도록 진행합니다.</p></div>
+    <ol class="steps">
+      <li><b>상담·견적</b><span>용도, 컷 수, 일정 확인</span></li>
+      <li><b>자료 전달</b><span>도면, 모델, 레퍼런스</span></li>
+      <li><b>뷰 협의</b><span>화이트 렌더로 시점 확정</span></li>
+      <li><b>1차 렌더</b><span>재질, 빛, 조경, 인물</span></li>
+      <li><b>수정 2회</b><span>톤과 디테일 조정</span></li>
+      <li><b>최종 납품</b><span>4K 이미지 · 원하시면 원본</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band about" id="about" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <div class="sh" style="display:block;margin-bottom:20px"><h2>소개</h2></div>
+      <dl>
+        <dt>대표</dt><dd>한승현 · 홍익대학교 건축학과</dd>
+        <dt>렌더</dt><dd>D5 Render · Enscape · Photoshop</dd>
+        <dt>모델링</dt><dd>Rhino · Grasshopper · SketchUp</dd>
+        <dt>활동</dt><dd>D5 Render Student Ambassador (2025)</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="lead">건축을 공부하고 사무소에서 계획안 렌더를 맡아 온 사람이 직접 작업합니다. 도면을 읽고, 설계 의도가 가장 잘 보이는 시점을 함께 고릅니다.</p>
+      <p>D5 Render Student Ambassador로 학생 대상 렌더 세미나를 세 차례 진행했고, 2024년부터 우동우 건축사사무소의 근린생활시설·다가구 계획안을 모델링하고 렌더와 영상으로 만들어 왔습니다. 삶것 건축사사무소와 SLA에서 인턴으로 실무 렌더와 프로젝트 영상을 맡았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>한 컷이 필요하면 연락 주세요.</h2>
+      <div class="mail">
+        <a href="mailto:coin9563@gmail.com?subject=%5B%ED%95%9C%EC%BB%B7%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98%5D">coin9563@gmail.com</a>
+        <button type="button" id="copy">주소 복사</button>
+      </div>
+      <p style="margin-top:14px">보통 하루 안에 답장드립니다.</p>
+    </div>
+    <div>
+      <h3>문의할 때 함께 보내 주시면 빨라요</h3>
+      <ol>
+        <li>도면(CAD/PDF) 또는 3D 모델(Rhino, SketchUp)</li>
+        <li>필요한 컷 수와 종류 (외부, 조감, 내부, 야간 등)</li>
+        <li>원하는 분위기의 레퍼런스 이미지</li>
+        <li>용도와 마감 일정 (설명회, 심의, 홍보 등)</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="en">© 2026 STUDIO HANCUT</span>
+  <span>한승현 · coin9563@gmail.com</span>
+</footer>
+
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-labelledby="vwT">
+  <div class="vtop"><div><b id="vwT"></b><span id="vwK"></span></div><button type="button" class="x" id="vwX" aria-label="닫기">×</button></div>
+  <div class="stage"><button type="button" class="nv" id="vwP" aria-label="이전 컷">‹</button><img id="vwI" alt=""><video id="vwV" controls playsinline preload="metadata" hidden></video><button type="button" class="nv" id="vwN" aria-label="다음 컷">›</button></div>
+  <div class="vbot"><p id="vwD"></p><span class="en" id="vwC"></span></div>
+  <div class="thumbs" id="vwS"></div>
+</div>
+
+<script>
+{
+const P=[
+ {id:'moa',n:6,t:'모아타운 공동주택',k:'(주)담 종합건축사사무소 · 공동주택 계획안 · 서울',r:'모델링 · 렌더링 · 후보정',c:'housing',s:'L',d:'(주)담 종합건축사사무소 의뢰로 작업한 서울 모아타운 공동주택 계획안. 야간 조감도와 주간 투시도, 단지 내 산책로 컷, 같은 뷰의 외장 재료 대안까지 작업했습니다.'},
+ {id:'seongsan',n:8,t:'성산동 630-16 근린생활시설',k:'우동우 건축사사무소 · 2026',r:'프리랜서 · 모델링 · D5 렌더링',c:'public',s:'',d:'들쭉날쭉 쌓인 패널 입면의 근린생활시설. 가로 시점 외관과 주변 맥락, 철골 계단, 출입부, 내부 공간까지 렌더링했습니다.'},
+ {id:'deau',n:4,t:"D'EAU HANNAM",k:'SLA · 한남동 · 2026',r:'인턴 · 모델링 · 렌더링',c:'public',s:'',d:'한남동 리테일 공간 계획. 가로에서 본 입구와 곡면 스크린이 감싸는 내부 장면을 렌더링했습니다.'},
+ {id:'mungyeong',n:6,t:'문경시 체육시설 설계공모',k:'이진미 교수 연구실 RA · 2025',r:'모델링 · 렌더링',c:'public',s:'',d:'문경시 체육시설 설계공모 작업. 대지와 주변 맥락 속 목재 매스를 여러 시점의 조감도와 투시도로 렌더링했습니다.'},
+ {id:'goean',n:3,t:'괴안동 126-7 다가구주택',k:'우동우 건축사사무소 · 2024',r:'프리랜서 · 모델링 · D5 렌더링',c:'housing',s:'',d:'경사지에 앉은 흰 다가구 주택. 여러 방향에서 매스와 테라스를 확인하는 렌더입니다.'},
+ {id:'seogyo',n:3,v:['wdw_sg'],t:'서교동 근린생활시설',k:'우동우 건축사사무소 · 2026',r:'프리랜서 · 모델링 · D5 렌더링 · 영상',c:'public video',s:'',d:'벽돌 입면의 근린생활시설. 주변 건물 사이를 지나가는 카메라로 외관 영상을 만들었습니다.'},
+ {id:'thila',n:0,v:['salm_v2'],t:'틸라 Thila',k:'삶것 건축사사무소 · 서울 마포구 상수동 · 2024',r:'인턴 · 모델링 · 렌더링 · 영상',c:'public video',s:'',d:'서울 마포구 상수동의 건물 틸라(Thila). 삶것 건축사사무소 인턴으로 모델링과 렌더링을 맡고 프로젝트 소개 영상을 만들었습니다.'},
+ {id:'sajik',n:0,v:['salm_v1'],t:'사직동 근린생활시설',k:'삶것 건축사사무소 · 서울 종로구 사직동 · 2024',r:'인턴 · 모델링 · 렌더링 · 영상',c:'public video',s:'',d:'Sajik Mixed-use Building. 클라이언트 재단법인 동아시아문화센터의 근린생활시설 프로젝트로, 모델링과 렌더링을 맡고 프로젝트 소개 영상을 만들었습니다.'},
+ {id:'wolpi',n:3,v:['wdw_wp'],t:'안산 월피동 계획안',k:'우동우 건축사사무소 · 2024',r:'프리랜서 · 모델링 · D5 렌더링 · 영상',c:'public video',s:'M',d:'층마다 어긋나는 흰 매스와 붉은 계단. 계획안 최종본의 외관과 필로티 렌더, 영상입니다.'},
+ {id:'uman',n:3,v:['wdw_um'],t:'우만동 555-5 근린생활시설',k:'우동우 건축사사무소 · 2024',r:'프리랜서 · 모델링 · D5 렌더링 · 영상',c:'public video',s:'M',d:'모퉁이 대지의 근린생활시설. 입면의 세로 루버와 저층부 개구를 렌더와 영상으로 정리했습니다.'},
+ {id:'neue',n:2,t:'Neue Nationalgalerie',k:'재현 렌더 · 설계 Mies van der Rohe · 독일 베를린',r:'모델링 · 렌더링',c:'mood',s:'M',d:'실제 건물을 모델링부터 다시 세워 렌더링한 스터디. 같은 뷰를 노을과 한낮 두 시간대로 비교했습니다.'},
+ {id:'hemero',n:1,t:'Hemeroscopium House',k:'재현 렌더 · 설계 Ensamble Studio · 스페인 마드리드',r:'모델링 · 렌더링',c:'mood',s:'M',d:'실제 건물을 모델링부터 다시 세워 렌더링한 스터디. 거대한 콘크리트 보가 엇갈려 쌓인 구조와 초원 위 오후 빛을 담았습니다.'},
+ {id:'challenge',n:8,t:'지인 설계안 렌더 지원 · 2024',k:'',r:'Rhino · D5 Render · Photoshop',c:'mood',s:'L',d:'지인의 설계안을 받아 렌더를 맡은 작업. 안개, 시간대, 재질을 바꿔 가며 한 장면의 분위기를 끝까지 다듬었습니다.'},
+ {id:'d5',n:12,t:'D5 세미나 시연 장면',k:'D5 Render Student Ambassador · 2025',r:'세미나 시연 · 과제 장면',c:'mood',s:'',d:'D5 Render 세미나에서 시연하고 학생들과 함께 만든 장면들. 주택, 실내, 도시 가로까지 재질과 빛을 다룹니다.'},
+ {id:'inbetween',n:5,t:'업무시설 · 서울 중구 · 2023',k:'',r:'설계 · 모델링 · 렌더링',c:'public',s:'',d:'인쇄 골목 사이에 세운 업무시설. 골목 눈높이 투시도와 아트리움 내부, 야간 외관을 렌더링했습니다.'},
+ {id:'alley',n:5,t:'집합주거 · 서울 관악구 · 2025',k:'',r:'설계 · 모델링 · 렌더링',c:'housing',s:'',d:'골목을 품은 집합주거. 중정 조감, 공용 마당, 세대 내부의 생활 장면을 담았습니다.'},
+ {id:'stopover',n:5,t:'주민센터 · 서울 종로구 부암동 · 2022',k:'',r:'설계 · 모델링 · 렌더링',c:'public',s:'',d:'산자락 동네의 주민센터. 정면 투시도와 목조 내부, 골목 입구, 민원실 장면을 렌더링했습니다.'},
+ {id:'lowtide',n:9,t:'어촌 빈집 재생 · 전남 고흥 · 2026',k:'',r:'2인 팀 (팀장) · 설계 · 렌더링',c:'public',s:'M',d:'비어 가는 어촌 마을의 빈집을 공동 시설로 바꾸는 제안. 마을 조감과 주민이 머무는 장면을 그렸습니다.'},
+ {id:'spare',n:6,t:'학교 리노베이션 집합주거 · 서울 성동구 · 2023',k:'',r:'설계 · 모델링 · 렌더링',c:'housing',s:'M',d:'폐교 부지를 고쳐 쓰는 실험 집합주거. 숲 사이 브리지와 공용 복도, 입면 컷입니다.'}
+];
+P.forEach(p=>{p.v=p.v||[];p.items=[...p.v.map(v=>({v,src:`vid/${v}.mp4`,th:`vid/${v}.jpg`})),...Array.from({length:p.n},(_,j)=>({src:`img/p/${p.id}${j}.jpg`,th:`img/p/${p.id}${j}_s.jpg`}))];p.cover=p.n?`img/p/${p.id}0_s.jpg`:`vid/${p.v[0]}.jpg`});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map((p,i)=>`<button type="button" class="w ${p.s}" data-c="${p.c}" data-i="${i}"><div class="im"><img src="${p.cover}" alt="${esc(p.t)} 대표 렌더" loading="lazy">${p.v.length?'<span class="play" aria-hidden="true">▶</span>':''}<div class="cap"><b>${esc(p.t)}</b>${p.k?`<span>${esc(p.k)}</span>`:''}</div></div></button>`).join('');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  grid.querySelectorAll('.w').forEach(w=>{w.hidden=!(f==='all'||w.dataset.c.split(' ').includes(f))});
+  grid.classList.toggle('filtered',f!=='all');
+  grid.classList.toggle('even',grid.querySelectorAll('.w:not([hidden])').length%2===0);
+}));
+/* project viewer */
+const vw=document.getElementById('vw'),vI=document.getElementById('vwI'),vS=document.getElementById('vwS');
+let cur=null,ci=0,last=null;
+const vV=document.getElementById('vwV');
+const show=i=>{const L=cur.items.length;ci=(i+L)%L;const it=cur.items[ci];
+  vV.pause();
+  if(it.v){vI.hidden=true;vV.hidden=false;vV.poster=it.th;vV.src=it.src}else{vV.hidden=true;vV.removeAttribute('src');vV.load();vI.hidden=false;vI.src=it.src;vI.alt=`${cur.t} 렌더 ${ci+1}`}
+  document.getElementById('vwC').textContent=`${it.v?'영상':'CUT'} ${ci+1} / ${L}`;
+  vS.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===ci);if(j===ci)b.scrollIntoView({block:'nearest',inline:'center'})})};
+const open=i=>{cur=P[i];last=document.activeElement;document.getElementById('vwT').textContent=cur.t;document.getElementById('vwK').textContent=[cur.k,cur.r].filter(Boolean).join(' · ');document.getElementById('vwD').textContent=cur.d;
+  vS.innerHTML=cur.items.map((it,j)=>`<button type="button" aria-label="${it.v?'영상':'컷'} ${j+1}"><img src="${it.th}" alt="" loading="lazy">${it.v?'<span class="play sm" aria-hidden="true">▶</span>':''}</button>`).join('');
+  vw.classList.add('on');document.body.style.overflow='hidden';show(0);document.getElementById('vwX').focus()};
+const close=()=>{vV.pause();vw.classList.remove('on');document.body.style.overflow='';last&&last.focus()};
+grid.addEventListener('click',e=>{const b=e.target.closest('.w');if(b)open(+b.dataset.i)});
+vS.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...vS.children].indexOf(b))});
+document.getElementById('vwP').addEventListener('click',()=>show(ci-1));
+document.getElementById('vwN').addEventListener('click',()=>show(ci+1));
+document.getElementById('vwX').addEventListener('click',close);
+addEventListener('keydown',e=>{if(!vw.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1)});
+let tx=null;vI.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});vI.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(ci+(d<0?1:-1));tx=null});
+/* hero cross-fade */
+const figs=[...document.querySelectorAll('.hero figure')],names=['Fog harbour','Alley street','Moa town, night','Civic hall','Retail front','Housing courtyard','Balcony rhythm','Courtyard café'];let n=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)setInterval(()=>{figs[n].classList.remove('on');n=(n+1)%figs.length;figs[n].classList.add('on');document.getElementById('cutNo').textContent=`CUT ${n+1}/${figs.length}`;document.getElementById('cutName').textContent=names[n]},7000);
+/* compare */
+const box=document.getElementById('cmpBox'),rg=document.getElementById('cmpRange');
+const setX=v=>{box.style.setProperty('--x',v+'%');rg.value=v};
+rg.addEventListener('input',()=>setX(rg.value));
+let drag=false;
+const mv=e=>{if(!drag)return;const r=box.getBoundingClientRect();setX(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)).toFixed(1))};
+box.addEventListener('pointerdown',e=>{drag=true;mv(e)});addEventListener('pointermove',mv);addEventListener('pointerup',()=>drag=false);
+/* header */
+const hd=document.getElementById('hd');const sc=()=>hd.classList.toggle('solid',scrollY>innerHeight*.6);addEventListener('scroll',sc,{passive:true});sc();
+/* copy */
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('coin9563@gmail.com');e.target.textContent='복사됨'}catch{e.target.textContent='coin9563@gmail.com'}});
+}
+</script>
+</body>
+</html>
