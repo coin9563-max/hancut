@@ -182,6 +182,22 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 .w .cap{flex-direction:column;gap:2px}
 .w .cap b{font-size:16px}
 .w .cap span{white-space:normal}
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:#07090b;display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .9s ease,visibility .9s}
+.intro.out{opacity:0;visibility:hidden}
+.ibox{position:relative;width:clamp(110px,14vw,150px);aspect-ratio:1}
+.ibox svg{position:absolute;inset:0;width:100%;height:100%}
+.iframe{animation:frameIn 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes frameIn{from{transform:scale(1.9);opacity:0}to{transform:scale(1);opacity:1}}
+.ih path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .8s .7s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.iflash{position:absolute;inset:-30%;background:radial-gradient(circle,#fff 0,#ffffff00 60%);opacity:0;animation:flash .5s 1.55s ease-out}
+@keyframes flash{30%{opacity:.85}to{opacity:0}}
+.iword{font-size:clamp(28px,3.6vw,44px);font-weight:700;letter-spacing:.32em;padding-left:.32em;color:#e8ebed;opacity:0;animation:up .8s 1.2s ease forwards}
+.isub{font-size:14px;color:#97a0a7;letter-spacing:.06em;opacity:0;animation:up .8s 1.45s ease forwards}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.logo .mk{width:20px;height:20px;vertical-align:-4px;margin-right:9px}
+@media(prefers-reduced-motion:reduce){.intro{display:none}}
 /* hover captions */
 .grid .w .im{position:relative}
 .grid .w .cap{position:absolute;inset:0;margin:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;padding:16px;background:linear-gradient(180deg,#0d101300 50%,#0d1013d9 100%)}
@@ -341,8 +357,17 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="ibox">
+    <svg class="iframe" viewBox="0 0 200 200"><path d="M4 44V4h40M156 4h40v40M196 156v40h-40M44 196H4v-40" fill="none" stroke="#e8ebed" stroke-width="3"/></svg>
+    <svg class="ih" viewBox="0 0 200 200"><path d="M74 56v88M126 56v88M74 100h52" fill="none" stroke="#e8ebed" stroke-width="6" stroke-linecap="square"/></svg>
+    <span class="iflash"></span>
+  </div>
+  <p class="iword en">HANCUT</p>
+  <p class="isub">스튜디오 한컷 · Architectural Visualization</p>
+</div>
 <header id="hd" class="topbar">
-  <a class="logo en" href="./">HANCUT <span>스튜디오 한컷</span></a>
+  <a class="logo en" href="./"><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 12V2h10M28 2h10v10M38 28v10H28M12 38H2V28" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M14 11v18M26 11v18M14 20h12" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>HANCUT <span>스튜디오 한컷</span></a>
   <nav class="tnav en"><a href="./" class="on">HOME</a><a href="works.html" class="m">WORKS</a><a href="./#about">ABOUT</a><a href="./#services">PRICE</a><a href="contact.html" class="m">CONTACT</a></nav>
   <span class="tside"></span>
 </header>
@@ -495,6 +520,11 @@ HANCUT.render(document.getElementById('featured'),['moa','seongsan','deau','mung
 /* hero cross-fade */
 const figs=[...document.querySelectorAll('.hero figure')],names=['Fog harbour','Alley street','Moa town, night','Civic hall','Retail front','Housing courtyard','Balcony rhythm','Courtyard café'];let n=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* intro */
+const it=document.getElementById('intro');
+let seen=false;try{seen=sessionStorage.getItem('hc_intro')==='1';sessionStorage.setItem('hc_intro','1')}catch(e){}
+if(seen||reduce){it.remove()}else{document.body.style.overflow='hidden';const done=()=>{if(!it.isConnected)return;it.classList.add('out');document.body.style.overflow='';setTimeout(()=>it.remove(),950)};setTimeout(done,2600);it.addEventListener('click',done)}
+
 if(!reduce)setInterval(()=>{figs[n].classList.remove('on');n=(n+1)%figs.length;figs[n].classList.add('on');document.getElementById('cutNo').textContent=`CUT ${n+1}/${figs.length}`;document.getElementById('cutName').textContent=names[n]},7000);
 /* compare */
 const box=document.getElementById('cmpBox'),rg=document.getElementById('cmpRange');
